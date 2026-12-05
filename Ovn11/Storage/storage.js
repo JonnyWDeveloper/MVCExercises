@@ -13,11 +13,22 @@ document.addEventListener("DOMContentLoaded", () => {
   let savedProducts = [];
   let productRows = productBody ? [...productBody.rows] : [];
 
-  const showStatus = (message) => {
+  const showStatus = (message, success = false) => {
     if (!productStatus) return;
     productStatus.textContent = message;
+    productStatus.classList.toggle("status-success", success);
     productStatus.hidden = false;
   };
+
+  const dismissConfirmation = () => {
+    if (productStatus && productStatus.classList.contains("status-success")) {
+      productStatus.hidden = true;
+      productStatus.classList.remove("status-success");
+    }
+  };
+  for (const event of ["click", "input", "change"]) {
+    document.addEventListener(event, dismissConfirmation, true);
+  }
 
   const readSavedProducts = () => {
     let value;
@@ -175,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
       createForm.reset();
       createDialog.close();
       filterProducts();
-      showStatus(`${product.name} was saved in this browser.`);
+      showStatus(`${product.name} was saved in this browser.`, true);
     });
   }
 
