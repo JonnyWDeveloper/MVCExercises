@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory - Storage</title>
+  <link rel="stylesheet" href="storage.css">
+  <script src="storage.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html">Storage</a>
+      <a class="nav-link" href="index.html">Products</a>
+      <a class="nav-link active" href="inventory.html" aria-current="page">Inventory</a>
+      <span class="nav-note">Static preview</span>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>Inventory</h1>
+    <p class="notice"><strong>Static preview:</strong> example rows are for display only. This page is not connected to the app's SQL database.</p>
+    <label class="field inventory-search">
+      <span>Search inventory</span>
+      <input id="inventory-search" type="search" placeholder="Search by product name..." autocomplete="off">
+    </label>
+    <div class="table-wrap">
+      <table id="inventory-table">
+        <thead><tr><th>Name</th><th>Price</th><th>Count</th><th>Inventory value</th></tr></thead>
+        <tbody>
+          <tr><td>Cardboard boxes</td><td>12</td><td>48</td><td>576</td></tr>
+          <tr><td>Packing tape</td><td>5</td><td>120</td><td>600</td></tr>
+          <tr><td>Plastic storage bin</td><td>24</td><td>16</td><td>384</td></tr>
+          <tr><td>Shipping labels</td><td>9</td><td>35</td><td>315</td></tr>
+        </tbody>
+      </table>
+      <p class="empty-state" id="inventory-empty" hidden>No inventory items match this search.</p>
+    </div>
+    <p class="back-link"><a href="index.html">&larr; Back to products</a></p>
+  </main>
+  <footer class="footer"><div class="container">Storage <span aria-hidden="true">·</span> Static HTML preview</div></footer>
+</body>
+</html>
