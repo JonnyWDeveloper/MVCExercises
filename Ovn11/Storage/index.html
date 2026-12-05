@@ -18,7 +18,7 @@
   </header>
   <main class="container">
     <h1>Products</h1>
-    <p class="notice"><strong>Static preview:</strong> example rows are for display only. This page is not connected to the app's SQL database, and product changes are unavailable.</p>
+    <p class="notice"><strong>Static preview:</strong> example rows are for display only. Products you create are saved in this browser, not in the app's SQL database.</p>
 
     <section class="filters" aria-label="Filter products">
       <label class="field search-field">
@@ -35,8 +35,33 @@
         </select>
       </label>
       <button class="button button-muted" id="clear-filters" type="button">Clear filters</button>
-      <button class="button" type="button" disabled title="Database actions are not available in the static preview">Create</button>
+      <button class="button" id="create-product" type="button">Create</button>
     </section>
+
+    <p id="product-status" class="status-message" role="status" aria-live="polite" hidden></p>
+
+    <dialog id="create-dialog" aria-labelledby="create-title">
+      <form id="create-form">
+        <div class="dialog-heading">
+          <h2 id="create-title">Create product</h2>
+          <button class="dialog-close" id="close-dialog" type="button" aria-label="Close">&times;</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-grid">
+          <label class="field"><span>Name</span><input name="name" required maxlength="120" autocomplete="off"></label>
+          <label class="field"><span>Price</span><input name="price" type="number" min="0" step="1" required></label>
+          <label class="field"><span>Order date</span><input name="orderdate" type="date" required></label>
+          <label class="field"><span>Category</span><input name="category" list="category-options" required maxlength="80" autocomplete="off"><datalist id="category-options"><option value="Packaging"><option value="Storage"><option value="Supplies"></datalist></label>
+          <label class="field"><span>Shelf</span><input name="shelf" required maxlength="50" autocomplete="off"></label>
+          <label class="field"><span>Count</span><input name="count" type="number" min="0" step="1" required></label>
+          <label class="field field-wide"><span>Description</span><textarea name="description" required maxlength="500" rows="3"></textarea></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-muted" id="cancel-create" type="button">Cancel</button>
+          <button class="button" type="submit">Save product</button>
+        </div>
+      </form>
+    </dialog>
 
     <div class="table-wrap">
       <table id="products-table">
