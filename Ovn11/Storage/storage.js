@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       empty.hidden = visible > 0;
     };
-n    inventorySearch.addEventListener("input", filterInventory);
+    inventorySearch.addEventListener("input", filterInventory);
     filterInventory();
   }
 });
