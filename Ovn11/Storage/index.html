@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Products - Storage</title>
-  <link rel="stylesheet" href="storage.css?v=2">
-  <script src="storage.js?v=2" defer></script>
+  <link rel="icon" href="wwwroot/favicon.ico">
+  <link rel="stylesheet" href="storage.css?v=3">
+  <script src="storage.js?v=3" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -13,25 +14,22 @@
       <a class="brand" href="index.html">Storage</a>
       <a class="nav-link active" href="index.html" aria-current="page">Products</a>
       <a class="nav-link" href="inventory.html">Inventory</a>
-      <span class="nav-note">Static preview</span>
+      <span class="nav-note">Static demo</span>
     </nav>
   </header>
   <main class="container">
     <h1>Products</h1>
-    <p class="notice"><strong>Static preview:</strong> example rows are for display only. Products you create are saved in this browser, not in the app's SQL database.</p>
+    <p class="notice"><strong>Static demo:</strong> create, edit, view, filter, and delete products. Changes are saved only in this browser and are not written to the MVC app's SQL database.</p>
 
     <section class="filters" aria-label="Filter products">
       <label class="field search-field">
-        <span>Search products</span>
-        <input id="product-search" type="search" placeholder="Search by product or category..." autocomplete="off">
+        <span>Product name</span>
+        <input id="product-search" type="search" placeholder="Search names starting with..." autocomplete="off">
       </label>
       <label class="field">
         <span>Category</span>
         <select id="category-filter">
           <option value="">All categories</option>
-          <option value="Packaging">Packaging</option>
-          <option value="Storage">Storage</option>
-          <option value="Supplies">Supplies</option>
         </select>
       </label>
       <button class="button button-muted" id="clear-filters" type="button">Clear filters</button>
@@ -40,10 +38,10 @@
 
     <p id="product-status" class="status-message" role="status" aria-live="polite" hidden></p>
 
-    <dialog id="create-dialog" aria-labelledby="create-title">
+    <dialog id="product-dialog" aria-labelledby="product-dialog-title">
       <form id="create-form">
         <div class="dialog-heading">
-          <h2 id="create-title">Create product</h2>
+          <h2 id="product-dialog-title">Create product</h2>
           <button class="dialog-close" id="close-dialog" type="button" aria-label="Close">&times;</button>
         </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
@@ -58,7 +56,7 @@
         </div>
         <div class="dialog-actions">
           <button class="button button-muted" id="cancel-create" type="button">Cancel</button>
-          <button class="button" type="submit">Save product</button>
+          <button class="button" id="save-product" type="submit">Create product</button>
         </div>
       </form>
     </dialog>
@@ -66,7 +64,7 @@
     <div class="table-wrap">
       <table id="products-table">
         <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Order date</th><th>Category</th><th>Shelf</th><th>Count</th><th>Description</th><th>Rating</th><th>Actions</th></tr></thead>
-        <tbody>
+        <tbody id="products-body">
           <tr data-category="Packaging"><td>1</td><td>Cardboard boxes</td><td>12</td><td>2022-10-12</td><td>Packaging</td><td>A-01</td><td>48</td><td>Medium packing boxes</td><td>★★★★★</td><td><span class="muted">Preview only</span></td></tr>
           <tr data-category="Packaging"><td>2</td><td>Packing tape</td><td>5</td><td>2022-10-18</td><td>Packaging</td><td>A-02</td><td>120</td><td>Clear adhesive tape rolls</td><td>★★★★☆</td><td><span class="muted">Preview only</span></td></tr>
           <tr data-category="Storage"><td>3</td><td>Plastic storage bin</td><td>24</td><td>2022-11-03</td><td>Storage</td><td>B-04</td><td>16</td><td>Stackable storage container</td><td>★★★★★</td><td><span class="muted">Preview only</span></td></tr>
@@ -75,7 +73,26 @@
       </table>
       <p class="empty-state" id="products-empty" hidden>No products match these filters.</p>
     </div>
+    <dialog id="details-dialog" aria-labelledby="details-title">
+      <div class="dialog-heading">
+        <h2 id="details-title">Product details</h2>
+        <button class="dialog-close" id="close-details" type="button" aria-label="Close">&times;</button>
+      </div>
+      <dl class="details-grid" id="product-details"></dl>
+      <div class="dialog-actions"><button class="button button-muted" id="details-back" type="button">Back to products</button></div>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <div class="dialog-heading">
+        <h2 id="delete-title">Delete product</h2>
+        <button class="dialog-close" id="close-delete" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p id="delete-prompt"></p>
+      <div class="dialog-actions">
+        <button class="button button-muted" id="cancel-delete" type="button">Cancel</button>
+        <button class="button button-danger" id="confirm-delete" type="button">Delete</button>
+      </div>
+    </dialog>
   </main>
-  <footer class="footer"><div class="container">Storage <span aria-hidden="true">·</span> Static HTML preview</div></footer>
+  <footer class="footer"><div class="container">Storage <span aria-hidden="true">·</span> HTML, CSS &amp; JavaScript demo</div></footer>
 </body>
 </html>

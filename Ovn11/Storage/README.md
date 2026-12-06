@@ -1,21 +1,29 @@
 # Storage
 
-Storage is an ASP.NET Core MVC product and inventory management app. It uses Entity Framework Core and SQL Server to store product records, including name, price, order date, category, shelf location, count, and description.
+Storage is a product and inventory management application originally built with ASP.NET Core MVC, Entity Framework Core, and SQL Server. The MVC source remains in this directory; its static companion is built with plain HTML, CSS, and JavaScript for browser-only hosting.
 
-## Features
+## Live demo
 
-- Create, view, edit, and delete products in the MVC app.
-- Filter products by name and category.
-- Search inventory by product name.
-- View stock counts and calculated inventory value (`price × count`).
+[Open the Storage Inventory Demo](https://jonnywdeveloper.github.io/MVCExercises/Ovn11/Storage/)
 
-## Live preview
+The static demo includes product listing, name/category filtering, create, details, edit, delete, and inventory search with calculated inventory value (`price × count`). Product changes are stored in the browser's local storage, so they persist in that browser but are not shared across browsers or devices and do not update the MVC application's SQL database. The sample products are provided as starting data.
 
-[Open the Storage preview](https://jonnywdeveloper.github.io/MVCExercises/Ovn11/Storage/).
+## Static demo files
 
-The GitHub Pages preview is a separate, static HTML version of the product and inventory screens. It includes sample rows and lets you create preview products; those products are saved in that browser's local storage and appear on both preview pages. This preview does not connect to the MVC app or its SQL database, and browser-local products are not shared across browsers or devices.
+- `index.html` — product list and product management dialogs.
+- `inventory.html` — inventory list and name search.
+- `storage.css` — responsive styling.
+- `storage.js` — filtering, validation, browser-local storage, and product workflows.
 
-## Run the MVC app locally
+To run the static demo locally, serve this directory with any static web server, for example:
+
+```sh
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Run the ASP.NET Core MVC app
 
 Requirements: .NET 6 SDK and SQL Server. The default connection string in `appsettings.json` uses SQL Server LocalDB.
 

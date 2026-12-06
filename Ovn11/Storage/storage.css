@@ -31,6 +31,10 @@ th { background: #f5f5f5; font-weight: 600; white-space: nowrap; }
 tbody tr:nth-child(even) { background: #fafafa; }
 tbody tr:last-child td { border-bottom: 0; }
 .muted { color: #777; font-size: 13px; white-space: nowrap; }
+.text-button { padding: 0; border: 0; background: none; color: #158cba; font: inherit; cursor: pointer; }
+.text-button:hover { color: #106a8c; text-decoration: underline; }
+.button-danger { background: #d9534f; border-color: #d9534f; }
+.button-danger:hover { background: #c9302c; }
 .empty-state { padding: 16px; margin: 0; color: #666; }
 .status-message { margin: 0 0 16px; padding: 10px 12px; border-radius: 4px; background: #fbe9e7; color: #8a1f11; }
 .status-success { background: #d4edda; color: #155724; }
@@ -46,6 +50,9 @@ dialog::backdrop { background: #17212bcc; }
 .field-wide { grid-column: 1 / -1; }
 .form-error { padding: 10px 12px; border-radius: 4px; background: #fbe9e7; color: #8a1f11; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.details-grid { display: grid; grid-template-columns: minmax(110px, 1fr) 3fr; gap: 8px 16px; margin: 0; }
+.details-grid dt { font-weight: 600; }
+.details-grid dd { margin: 0; overflow-wrap: anywhere; }
 .back-link { margin-top: 22px; }
 @media (max-width: 720px) {
   .nav { gap: 14px; flex-wrap: wrap; padding-block: 10px; }
